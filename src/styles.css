@@ -4,8 +4,10 @@
   --input: #141414;
   --white: #ffffff;
   --muted: #cccccc;
-  --accent: #ff5c2c;
-  --red: #941212;
+  --accent: #52c6ec;
+  --red: #1f6f9e; /* line/border blue (was #941212) */
+  --navy: #061a33;
+  --on-accent: #04121f;
   --line: rgba(255, 255, 255, 0.1);
   --container: 1300px;
   --gutter: clamp(32px, 4.3vw, 62px);
@@ -338,7 +340,7 @@ p {
   padding: 0 32px;
   border: 0;
   background: var(--accent);
-  color: var(--white);
+  color: var(--on-accent);
   font-family: var(--f-head);
   font-weight: 500;
   font-size: 20px;
@@ -938,7 +940,7 @@ p {
 /* ---------- Footer ---------- */
 .footer {
   font-family: var(--f-head);
-  background: var(--red);
+  background: linear-gradient(160deg, #1d6fa3 0%, #0c3561 45%, var(--navy) 100%);
   padding: 120px 0 30px;
   overflow: hidden;
 }
