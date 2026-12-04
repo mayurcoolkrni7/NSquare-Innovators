@@ -53,12 +53,12 @@ export function HowItWorks() {
 }
 
 /* ---------------- Results ---------------- */
-// Replace each "[X]" with the real figure before going live.
+// Figures already used on this site (old "Why Choose Us" section and About).
 const RESULTS = [
-  { value: "[X]%", text: "more accurate forecasts with PredictaX" },
-  { value: "[X]%", text: "faster time-to-hire with GenieHire" },
-  { value: "[X]%", text: "of Pass98 learners hit their target score" },
-  { value: "[X]+", text: "clients served" },
+  { value: "83%", text: "demand forecast accuracy with PredictaX" },
+  { value: "1,000+", text: "CVs ranked in one afternoon with GenieHire" },
+  { value: "800+", text: "mock interviews completed on Pass98" },
+  { value: "14+", text: "years building technology for businesses" },
 ];
 
 export function Results() {
