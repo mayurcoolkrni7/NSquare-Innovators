@@ -167,9 +167,6 @@ const PARTNERS = [
   ["ltimindtree", "LTIMindtree"],
 ].map(([file, name]) => ({ src: `/partners/${file}.png`, name }));
 
-// Trust strip. Replace TRUSTED_COUNT with the real number before going live.
-const TRUSTED_COUNT = "[X]";
-
 export function Partners() {
   // Two copies of the list make a seamless loop; speed = 70px/s like the original ticker.
   const loop = [...PARTNERS, ...PARTNERS];
@@ -179,9 +176,7 @@ export function Partners() {
       <Lines />
       <div className="container">
         <Reveal y={40}>
-          <p className="trust-line">
-            Trusted by <strong>{TRUSTED_COUNT}+</strong> businesses, recruiters, and learners across India and beyond.
-          </p>
+          <p className="trust-line">Trusted by</p>
         </Reveal>
         <div className="ticker">
           <div className="ticker-track" style={{ "--ticker-duration": `${duration}s` }}>
