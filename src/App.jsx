@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { Header, Hero, About, Partners, Products } from "./components/Top.jsx";
-import { WhyChooseUs, CTA, Testimonials, Contact, Footer } from "./components/Bottom.jsx";
+import { HowItWorks, Results, CTA, Testimonials, Contact, Footer } from "./components/Bottom.jsx";
 
 const PredictaXPage = lazy(() => import("./predictax/PredictaXPage.jsx"));
 
@@ -11,10 +11,11 @@ function Home() {
       <Header />
       <main>
         <Hero />
-        <About />
         <Partners />
         <Products />
-        <WhyChooseUs />
+        <HowItWorks />
+        <Results />
+        <About />
         <CTA />
         <Testimonials />
         <Contact />
