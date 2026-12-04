@@ -254,9 +254,7 @@ export function Products() {
         <BlurWords className="h2 products-title" lines={[[["AI Built for the"]], [["Work That Matters"]]]} />
         <Reveal y={40}>
           <p className="body-text products-intro">
-            Forecasting, hiring and exam prep each get a dedicated product, all from one team that knows AI. Each
-            one is built to do one job well: smarter forecasting, faster hiring, focused exam prep, and interview
-            readiness.
+            Smarter forecasting, faster hiring, focused exam prep and interview readiness, all in one platform.
           </p>
         </Reveal>
         <div className="cards">
