@@ -78,18 +78,38 @@ export function Header({ logoOnly = false }) {
 export function Hero() {
   return (
     <section className="hero">
-      <video src="/media/hero.mp4" autoPlay muted loop playsInline preload="auto" />
+      <video
+        src="/media/hero-showcase.mp4"
+        poster="/media/hero-showcase-poster.jpg"
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        aria-hidden="true"
+      />
       <div className="overlay" />
       <div className="container">
-        <BlurWords
-          as="h1"
-          onLoad
-          delay={0.2}
-          lines={[[["Smarter Decisions,"]], [["Powered by AI", "accent"]]]}
-        />
-        <Reveal x={80} delay={0.4}>
+        <div className="hero-copy">
+          <BlurWords
+            as="h1"
+            onLoad
+            delay={0.2}
+            lines={[[["Smarter Decisions,"]], [["Powered by AI", "accent"]]]}
+          />
+          <Reveal y={30} delay={0.5}>
+            <p className="hero-sub">
+              NSquare Innovators build focused AI products that help businesses forecast with confidence, hire the
+              right people faster, and help learners hit their goals. One team, three products, measurable results.
+            </p>
+          </Reveal>
+        </div>
+        <Reveal className="hero-actions" x={80} delay={0.6}>
+          <a className="roll-btn solid" href="#products">
+            <RollLabel>Explore Our Products</RollLabel>
+          </a>
           <a className="link-arrow" href="#contact">
-            <span>Book Appointment</span>
+            <span>Request a Free Consultation</span>
             <img src="/arrow.svg" alt="" />
           </a>
         </Reveal>
@@ -147,6 +167,9 @@ const PARTNERS = [
   ["ltimindtree", "LTIMindtree"],
 ].map(([file, name]) => ({ src: `/partners/${file}.png`, name }));
 
+// Trust strip. Replace TRUSTED_COUNT with the real number before going live.
+const TRUSTED_COUNT = "[X]";
+
 export function Partners() {
   // Two copies of the list make a seamless loop; speed = 70px/s like the original ticker.
   const loop = [...PARTNERS, ...PARTNERS];
@@ -155,7 +178,11 @@ export function Partners() {
     <section className="section ticker-section">
       <Lines />
       <div className="container">
-        <BlurWords className="h2" lines={[[["Our Premium"]], [["Innovation Partners"]]]} />
+        <Reveal y={40}>
+          <p className="trust-line">
+            Trusted by <strong>{TRUSTED_COUNT}+</strong> businesses, recruiters, and learners across India and beyond.
+          </p>
+        </Reveal>
         <div className="ticker">
           <div className="ticker-track" style={{ "--ticker-duration": `${duration}s` }}>
             {loop.map((p, i) => (
@@ -169,11 +196,45 @@ export function Partners() {
 }
 
 const PRODUCTS = [
-  { name: "PredictaX", img: "/media/product-predictax.jpg", to: "/predictaX", alt: "PredictaX – AI demand forecasting" },
-  { name: "GenieHire", img: "/media/product-geniehire.png", href: "https://geniehire.ai/", alt: "GenieHire – AI recruitment automation", variant: "right" },
-  { name: "Pass98", img: "/media/product-pass98.jpg", href: "https://www.pass98.com/", alt: "Pass98 – interview preparation" },
+  {
+    name: "PredictaX",
+    tagline: "Predict What's Next",
+    img: "/media/product-predictax.jpg",
+    to: "/predictaX",
+    alt: "PredictaX – AI demand forecasting",
+    text: "AI forecasting that turns your sales data into clear plans, so you know what to stock, when to stock it and how to price it.",
+    points: ["Demand and sales forecasting", "Inventory and pricing insights", "Clear dashboards for decision-makers"],
+  },
+  {
+    name: "GenieHire",
+    tagline: "Hire Smarter, Faster",
+    img: "/media/product-geniehire.png",
+    href: "https://geniehire.ai/",
+    alt: "GenieHire – AI recruitment automation",
+    variant: "right",
+    text: "An AI hiring partner that screens, shortlists, and ranks candidates so your team spends time on the best people, not on sorting resumes.",
+    points: ["AI resume screening and shortlisting", "Skill-based candidate matching", "Faster time-to-hire with less manual effort"],
+  },
+  {
+    name: "Pass98",
+    tagline: "Prepare to Pass",
+    img: "/media/product-pass98.jpg",
+    href: "https://www.pass98.com/",
+    alt: "Pass98 – interview preparation",
+    text: "Walk in ready, walk out hired! An AI mock interview platform that personalises practice, tracks progress and shows learners exactly where to focus to reach their target score.",
+    points: ["Personalised practice plans", "Progress tracking and weak-area insights", "Built to raise pass rates"],
+  },
   // Static landing page: public/manthan360.html (served at /manthan360 via vercel.json)
-  { name: "Manthan 360", img: "/media/product-manthan360.jpg", href: "/manthan360", alt: "Manthan 360 – UPSC interview prep", variant: "right" },
+  {
+    name: "Manthan 360",
+    tagline: "From DAF to Ready",
+    img: "/media/product-manthan360.jpg",
+    href: "/manthan360",
+    alt: "Manthan 360 – UPSC interview prep",
+    variant: "right",
+    text: "Prepare for the UPSC Personality Test with real past interview transcripts matched to your DAF, including the follow-up questions.",
+    points: ["Questions matched to your DAF", "Real past interview transcripts", "Follow-up questions to practise"],
+  },
 ];
 
 // Internal pages use the router; external products open their own sites.
@@ -194,7 +255,15 @@ export function Products() {
     <section className="section products" id="products">
       <Lines />
       <div className="container">
-        <BlurWords className="h2" lines={[[["Our AI Power House"]]]} />
+        <p className="bullet">Our Products</p>
+        <BlurWords className="h2 products-title" lines={[[["AI Built for the"]], [["Work That Matters"]]]} />
+        <Reveal y={40}>
+          <p className="body-text products-intro">
+            Forecasting, hiring and exam prep each get a dedicated product, all from one team that knows AI. Each
+            one is built to do one job well: smarter forecasting, faster hiring, focused exam prep, and interview
+            readiness.
+          </p>
+        </Reveal>
         <div className="cards">
           {PRODUCTS.map((p) => (
             <article key={p.name} className={`product-card ${p.variant || ""}`}>
@@ -204,7 +273,18 @@ export function Products() {
               <div className="meta">
                 <h3 className="h3">
                   <ProductLink p={p}>{p.name}</ProductLink>
+                  <span className="tagline">{p.tagline}</span>
                 </h3>
+                <p className="body-text">{p.text}</p>
+                <ul className="points">
+                  {p.points.map((pt) => (
+                    <li key={pt}>{pt}</li>
+                  ))}
+                </ul>
+                <ProductLink p={p} className="link-arrow">
+                  <span>Discover {p.name}</span>
+                  <img src="/arrow.svg" alt="" />
+                </ProductLink>
               </div>
             </article>
           ))}

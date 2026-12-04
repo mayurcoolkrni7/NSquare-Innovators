@@ -23,71 +23,63 @@ function usePassed(ref, fraction) {
   return passed;
 }
 
-/* ---------------- Why choose us ---------------- */
-const FACTS = [
-  { title: "1,000+ CV, Ranked in One Afternoon", text: "Every CV Scored Against Your Criteria, Not Keywords.", offset: 80 },
-  { title: "800+ Mock Interviews Completed", text: "Students Walk Into Placements Knowing Exactly What To Fix.", offset: 120 },
-  { title: "83% Demand Forecast Accuracy", text: "Leaders Plan Stock And Sales Around What’s Coming Next.", offset: 160 },
+/* ---------------- How it works ---------------- */
+const STEPS = [
+  { title: "Tell us your goal", text: "Book a free consultation and share what you want to improve." },
+  { title: "Get the right fit", text: "We recommend the product (or combination) that matches your needs." },
+  { title: "Go live quickly", text: "Our team handles setup, onboarding and training." },
+  { title: "See the impact", text: "Track results and keep improving with ongoing support." },
 ];
 
-function Fact({ fact, triggerRef }) {
-  // Card sits lower until its scroll trigger reaches the middle of the screen.
-  const active = usePassed(triggerRef, 0.5);
+export function HowItWorks() {
   return (
-    <motion.div
-      className="fact"
-      initial={false}
-      animate={{ y: active ? 0 : fact.offset }}
-      transition={spring}
-    >
-      <motion.div
-        className="bar"
-        initial={{ opacity: 0, y: -80 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: false, amount: 0.3 }}
-        transition={spring}
-      >
-        <img src="/dot.svg" alt="" />
-      </motion.div>
-      <motion.div
-        initial={{ opacity: 0, y: 80 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: false, amount: 0.3 }}
-        transition={spring}
-      >
-        <h4>{fact.title}</h4>
-        <p>{fact.text}</p>
-      </motion.div>
-    </motion.div>
+    <section className="section how" id="how-it-works">
+      <Lines />
+      <div className="container">
+        <p className="bullet">How It Works</p>
+        <BlurWords className="h2 section-title" lines={[[["From First Call"]], [["to Real Results"]]]} />
+        <ol className="steps">
+          {STEPS.map((s, i) => (
+            <Reveal as="li" key={s.title} className="step" y={60} delay={i * 0.1}>
+              <span className="step-num">{String(i + 1).padStart(2, "0")}</span>
+              <h4>{s.title}</h4>
+              <p>{s.text}</p>
+            </Reveal>
+          ))}
+        </ol>
+      </div>
+    </section>
   );
 }
 
-export function WhyChooseUs() {
-  const t1 = useRef(null);
-  const t2 = useRef(null);
-  const t3 = useRef(null);
-  const triggers = [t1, t2, t3];
+/* ---------------- Results ---------------- */
+// Replace each "[X]" with the real figure before going live.
+const RESULTS = [
+  { value: "[X]%", text: "more accurate forecasts with PredictaX" },
+  { value: "[X]%", text: "faster time-to-hire with GenieHire" },
+  { value: "[X]%", text: "of Pass98 learners hit their target score" },
+  { value: "[X]+", text: "clients served" },
+];
+
+export function Results() {
   return (
-    <section className="section why">
+    <section className="section results">
       <Lines />
       <div className="container">
-        <div className="track">
-          <div className="sticky">
-            <div className="title">
-              <p className="bullet">Why Choose Us</p>
-              <BlurWords className="h2" lines={[[["Trusted by"]], [["Drivers Worldwide"]]]} />
-            </div>
-            <div className="grid-3 facts">
-              {FACTS.map((f, i) => (
-                <Fact key={f.title} fact={f} triggerRef={triggers[i]} />
-              ))}
-            </div>
-          </div>
-          <div className="triggers" aria-hidden="true">
-            {triggers.map((r, i) => (
-              <div key={i} ref={r} />
-            ))}
-          </div>
+        <p className="bullet">Results</p>
+        <BlurWords className="h2 section-title" lines={[[["Numbers That Speak"]]]} />
+        <div className="stats">
+          {RESULTS.map((r, i) => (
+            <Reveal key={r.text} className="stat" y={60} delay={i * 0.1}>
+              <div className="bar" aria-hidden="true">
+                <img src="/dot.svg" alt="" />
+              </div>
+              <div>
+                <strong>{r.value}</strong>
+                <p>{r.text}</p>
+              </div>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>
@@ -250,6 +242,33 @@ export function Contact() {
 }
 
 /* ---------------- Footer ---------------- */
+// Careers, Privacy Policy and Terms of Use pages don't exist yet: point these at the real pages when ready.
+const FOOTER_LINKS = {
+  products: [
+    { label: "PredictaX", href: "/predictaX" },
+    { label: "GenieHire", href: "https://geniehire.ai/" },
+    { label: "Pass98", href: "https://www.pass98.com/" },
+  ],
+  company: [
+    { label: "About Us", href: "/#about" },
+    { label: "Careers", href: `mailto:${EMAIL}?subject=${encodeURIComponent("Careers")}` },
+    { label: "Contact", href: "/#contact" },
+  ],
+  legal: [
+    { label: "Privacy Policy", href: "#" },
+    { label: "Terms of Use", href: "#" },
+  ],
+};
+
+function FooterLink({ l }) {
+  const external = l.href.startsWith("http");
+  return (
+    <a href={l.href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+      {l.label}
+    </a>
+  );
+}
+
 export function Footer() {
   return (
     <>
@@ -258,24 +277,46 @@ export function Footer() {
           <BlurWords as="h2" className="wordmark" lines={[[["INNOVATORS"]]]} />
           <div className="divider" />
           <Reveal className="info" y={80}>
+            <div className="col brand">
+              <h5>NSquare Innovators</h5>
+              <p>Smarter decisions, powered by AI.</p>
+            </div>
+            <div className="col">
+              <h5>Products</h5>
+              {FOOTER_LINKS.products.map((l) => (
+                <FooterLink key={l.label} l={l} />
+              ))}
+            </div>
+            <div className="col">
+              <h5>Company</h5>
+              {FOOTER_LINKS.company.map((l) => (
+                <FooterLink key={l.label} l={l} />
+              ))}
+            </div>
             <div className="col">
               <h5>Location</h5>
-              <a href="https://google.com/maps" target="_blank" rel="noopener noreferrer">
-                India, 511, World Trade Center
-              </a>
-              <a href="https://google.com/maps" target="_blank" rel="noopener noreferrer">
-                Kharadi, Pune
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=World+Trade+Center+Kharadi+Pune"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                511, World Trade Center,
+                <br />
+                Kharadi, Pune, India
               </a>
             </div>
             <div className="col">
               <h5>Sales</h5>
-              <a href={`mailto:${EMAIL}`} target="_blank" rel="noopener noreferrer">
-                {EMAIL}
-              </a>
+              <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
             </div>
           </Reveal>
           <Reveal className="copyright" y={40}>
-            © {new Date().getFullYear()} NSquare Innovators | All Rights Reserved
+            <span>© {new Date().getFullYear()} NSquare Innovators | All Rights Reserved</span>
+            <span className="legal">
+              {FOOTER_LINKS.legal.map((l) => (
+                <FooterLink key={l.label} l={l} />
+              ))}
+            </span>
           </Reveal>
         </div>
       </footer>
