@@ -320,7 +320,7 @@ p {
 }
 
 .link-arrow:hover {
-  border-color: var(--red);
+  border-color: var(--accent);
 }
 
 .link-arrow:hover img {
@@ -336,8 +336,8 @@ p {
   overflow: hidden;
   height: 60px;
   padding: 0 32px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: transparent;
+  border: 0;
+  background: var(--accent);
   color: var(--white);
   font-family: var(--f-head);
   font-weight: 500;
@@ -363,8 +363,6 @@ p {
 
 .roll-btn.solid {
   width: 100%;
-  border: 0;
-  background: var(--red);
 }
 
 /* "Get in touch" on the PredictaX page: home button style at its natural width */
