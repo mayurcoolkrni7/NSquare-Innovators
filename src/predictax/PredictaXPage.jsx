@@ -22,7 +22,7 @@ import { Comparison, Decision, Engine, Hero, Layers, Problem, Stats, Steps } fro
 export default function PredictaXPage() {
   useEffect(() => {
     const prev = document.title;
-    document.title = "PredictaX | NSquare";
+    document.title = "PredictaX | AI Demand Forecasting Software – NSquare";
     return () => {
       document.title = prev;
     };
