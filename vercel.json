@@ -2,9 +2,14 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "redirects": [
+    { "source": "/products/predicta-x", "destination": "/predictaX", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/manthan360", "destination": "/manthan360.html" },
-    { "source": "/((?!assets/|media/|partners/).*)", "destination": "/index.html" }
+    { "source": "/predictaX", "destination": "/predictax.html" },
+    { "source": "/predictax", "destination": "/predictax.html" },
+    { "source": "/PredictaX", "destination": "/predictax.html" }
   ],
   "headers": [
     {
